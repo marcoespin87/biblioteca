@@ -29,3 +29,5 @@
 
 ## Notas
 Evaluación del agente (sin marcar; las marca el revisor): CHK-001/002/003 satisfechos (cada historia tiene escenarios con `→ CA`, y cada spec tiene Casos borde, Límites y Modos de falla); CHK-004 satisfecho (lint sin marcadores); CHK-007/009 satisfechos (CA-01..CA-40 con método; todos los FR citados); CHK-013 satisfecho (seis principios `cumple`, sin violaciones); CHK-014 satisfecho; CHK-015 cubierto en la constitución (*Despliegue y reversión*). CHK-006: «activo» excluye vencidos en dashboard y préstamos, y «sin devolver» los incluye; conviene que el revisor lo confirme.
+
+Cierre de F0 (2026-12-11): el propietario aprueba el cierre con los 15 ítems sin marcar. Pendiente suyo: CHK-006 (términos activo / sin devolver). La rama init/biblioteca-angular-base se conserva como historial tras el merge.
