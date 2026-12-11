@@ -168,3 +168,5 @@ La completa `/sdd-verificacion`.
 ## Pendientes de decisión
 
 ## Ajustes durante la construcción
+
+- 2026-12-11 (F1, sin cambio de spec): los tokens de inyección de repositorio viven junto a la entidad (`LIBROS_REPO` en `catalogo/dominio/libro.ts`, `PRESTAMOS_REPO` en `prestamos/dominio/prestamo.ts`); `core/repositorio` solo tiene la interfaz genérica `RepositorioColeccion<T>` para no invertir la dependencia core → capacidades. El modelo mínimo de `Prestamo` se adelantó a F1 porque el catálogo deriva disponibles de él; F3 lo amplía.

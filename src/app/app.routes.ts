@@ -4,7 +4,7 @@ const pendiente = () => import('./core/pendiente.page').then((m) => m.PendienteP
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', title: 'Inicio', loadComponent: pendiente },
-  { path: 'libros', title: 'Libros', loadComponent: pendiente },
+  { path: 'libros', title: 'Libros', loadComponent: () => import('./catalogo/ui/libros.page').then((m) => m.LibrosPage) },
   { path: 'socios', title: 'Socios', loadComponent: pendiente },
   { path: 'prestamos', title: 'Préstamos', loadComponent: pendiente },
   { path: '**', redirectTo: '' },
