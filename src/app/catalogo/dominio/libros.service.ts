@@ -35,6 +35,14 @@ export class LibrosService {
     }
   }
 
+  async editar(_id: string, _datos: DatosLibro): Promise<Resultado<LibroConStock>> {
+    throw new Error('no implementado');
+  }
+
+  async eliminar(_id: string): Promise<Resultado<void>> {
+    throw new Error('no implementado');
+  }
+
   /** Escribe la colección y recién entonces refresca la vista: si falla, nada cambia. */
   private async escribir(libros: readonly Libro[]): Promise<void> {
     await this.repo.escribir(libros);
