@@ -25,6 +25,7 @@ const restringidos = [
 ];
 
 module.exports = defineConfig([
+  { ignores: ['coverage/**', 'dist/**', '.angular/**'] },
   {
     files: ['**/*.ts'],
     extends: [
