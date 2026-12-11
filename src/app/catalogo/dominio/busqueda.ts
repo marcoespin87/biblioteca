@@ -8,14 +8,21 @@ export interface FiltroLibros {
 
 export const FILTRO_VACIO: FiltroLibros = { texto: '', categoria: null, soloDisponibles: false };
 
-export function normalizarTexto(_texto: string): string {
-  throw new Error('no implementado');
+/** Minúsculas, sin acentos y sin espacios en los extremos. */
+export function normalizarTexto(texto: string): string {
+  return texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 }
 
-export function filtrarLibros(_libros: readonly LibroConStock[], _filtro: FiltroLibros): LibroConStock[] {
-  throw new Error('no implementado');
+export function filtrarLibros(libros: readonly LibroConStock[], filtro: FiltroLibros): LibroConStock[] {
+  const texto = normalizarTexto(filtro.texto);
+  return libros.filter((l) => {
+    if (filtro.categoria !== null && l.categoria !== filtro.categoria) return false;
+    if (filtro.soloDisponibles && l.disponibles < 1) return false;
+    if (texto === '') return true;
+    return [l.titulo, l.autor, l.isbn].some((campo) => normalizarTexto(campo).includes(texto));
+  });
 }
 
-export function categoriasDe(_libros: readonly LibroConStock[]): string[] {
-  throw new Error('no implementado');
+export function categoriasDe(libros: readonly LibroConStock[]): string[] {
+  return [...new Set(libros.map((l) => l.categoria))].sort((a, b) => a.localeCompare(b, 'es'));
 }
