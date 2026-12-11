@@ -55,7 +55,12 @@ export function hayErrores(errores: object): boolean {
   return Object.keys(errores).length > 0;
 }
 
-/** Ejemplares disponibles = totales − préstamos sin devolver (nunca se persiste, P5). */
+/**
+ * Ejemplares disponibles = totales − préstamos sin devolver (nunca se persiste, P5).
+ * Orden por defecto: título ascendente (spec-catalogo-libros §Límites y defaults).
+ */
 export function conStock(libros: readonly Libro[], prestamos: readonly Prestamo[]): LibroConStock[] {
-  return libros.map((l) => ({ ...l, disponibles: l.ejemplaresTotales - sinDevolverDeLibro(prestamos, l.id) }));
+  return libros
+    .map((l) => ({ ...l, disponibles: l.ejemplaresTotales - sinDevolverDeLibro(prestamos, l.id) }))
+    .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base' }));
 }
