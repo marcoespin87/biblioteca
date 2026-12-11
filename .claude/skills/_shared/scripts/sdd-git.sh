@@ -291,9 +291,10 @@ merge)
       arch=$(git diff --numstat "$tronco...$rama" | wc -l | tr -d ' ')
       { [ "$lin" -le 80 ] && [ "$arch" -le 8 ]; } || die "la rama de vía rápida acumula $lin líneas en $arch archivos (máx. 80 y 8): usar el ciclo completo"
     elif { { case "$rama" in baseline/*) true ;; *) false ;; esac && [ "$casos_rama" = "5 " ]; } \
-        || { case "$rama" in arq/*) true ;; *) false ;; esac && [ "$casos_rama" = "arq " ]; }; } \
+        || { case "$rama" in arq/*) true ;; *) false ;; esac && [ "$casos_rama" = "arq " ]; } \
+        || { case "$rama" in init/*) true ;; *) false ;; esac && [ "$casos_rama" = "1 " ]; }; } \
         && [ -z "$(git diff --name-only "$tronco...$rama" | grep -v '^docs/' )" ]; then
-      :  # baseline (Caso 5) o arq (cambio de arquitectura): todos los commits con su SDD-Caso y solo docs/ -> sin commit de verificación
+      :  # baseline (Caso 5), arq (arquitectura) o init (Caso 1, solo specs/constitución/plan): todos los commits con su SDD-Caso y solo docs/ -> sin commit de verificación
     else
       tiene_fase "$rama" verificacion || die "'$rama' no tiene commit de verificación (SDD-Fase: verificacion): primero la verificación y el gate humano"
     fi
