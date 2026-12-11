@@ -1,0 +1,12 @@
+<header class="cabecera">
+  <h1>Biblioteca</h1>
+  <nav aria-label="Principal">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/libros" routerLinkActive="activo">Libros</a>
+    <a routerLink="/socios" routerLinkActive="activo">Socios</a>
+    <a routerLink="/prestamos" routerLinkActive="activo">Préstamos</a>
+  </nav>
+</header>
+<main class="contenido">
+  <router-outlet />
+</main>

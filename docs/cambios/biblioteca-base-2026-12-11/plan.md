@@ -60,8 +60,8 @@ Ninguna.
 
 | Fase | Rama | Depende de | Spec(s) | Historias / fases de tareas | Estado |
 |---|---|---|---|---|---|
-| F0 | `init/biblioteca-angular-base` | tronco | los cuatro specs | specs, constitución y plan | en curso |
-| F1 | `feat/catalogo-libros` | F0 | `spec-catalogo-libros.md` | Fases 1, 2 y 3 (US1, US2, US3) | pendiente |
+| F0 | `init/biblioteca-angular-base` | tronco | los cuatro specs | specs, constitución y plan | mergeada |
+| F1 | `feat/catalogo-libros-base-angular` | F0 | `spec-catalogo-libros.md` | Fases 1, 2 y 3 (US1, US2, US3) | en curso |
 | F2 | `feat/socios` | F1 | `spec-socios.md` | Fase 4 (US4, US5) | pendiente |
 | F3 | `feat/prestamos` | F2 | `spec-prestamos.md` | Fase 5 (US6, US7, US8) | pendiente |
 | F4 | `feat/dashboard` | F3 | `spec-dashboard.md` | Fases 6 y 7 (US9, pulido) | pendiente |
@@ -124,17 +124,17 @@ La completa `/sdd-verificacion`.
 
 | Criterio | Requisito | Sección del spec | Prueba | Resultado |
 |---|---|---|---|---|
-| CA-01 | FR-001, FR-010 | catálogo · Historias US1 | `libros.service.spec.ts` | pendiente |
-| CA-02 | FR-002 | catálogo · Contrato | `libros.service.spec.ts` | pendiente |
-| CA-03 | FR-003 | catálogo · Invariantes | `libros.service.spec.ts` | pendiente |
-| CA-04 | FR-004 | catálogo · Límites | `libro.validacion.spec.ts` | pendiente |
-| CA-05 | FR-005 | catálogo · Historias US2 | `busqueda.spec.ts` | pendiente |
-| CA-06 | FR-006 | catálogo · Historias US2 | `busqueda.spec.ts` | pendiente |
-| CA-07 | FR-007 | catálogo · Casos borde | manual | pendiente |
-| CA-08 | FR-008 | catálogo · Invariantes | `libros.service.spec.ts` | pendiente |
-| CA-09 | FR-009 | catálogo · Historias US3 | `libros.service.spec.ts` | pendiente |
-| CA-10 | FR-009 | catálogo · Modos de falla | `libros.service.spec.ts` | pendiente |
-| CA-11 | FR-011 | catálogo · Modos de falla | `libros.service.spec.ts` | pendiente |
+| CA-01 | FR-001, FR-010 | catálogo · Historias US1 | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-02 | FR-002 | catálogo · Contrato | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-03 | FR-003 | catálogo · Invariantes | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-04 | FR-004 | catálogo · Límites | `libro.validacion.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-05 | FR-005 | catálogo · Historias US2 | `busqueda.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-06 | FR-006 | catálogo · Historias US2 | `busqueda.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-07 | FR-007 | catálogo · Casos borde | manual | ✅ F1 manual 2026-12-11 (navegador: vacío y sin resultados) |
+| CA-08 | FR-008 | catálogo · Invariantes | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-09 | FR-009 | catálogo · Historias US3 | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-10 | FR-009 | catálogo · Modos de falla | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
+| CA-11 | FR-011 | catálogo · Modos de falla | `libros.service.spec.ts` | ✅ F1 (prueba automática verde) |
 | CA-12 | FR-101, FR-106 | socios · Historias US4 | `socios.service.spec.ts` | pendiente |
 | CA-13 | FR-102 | socios · Contrato | `socios.service.spec.ts` | pendiente |
 | CA-14 | FR-103 | socios · Invariantes | `socios.service.spec.ts` | pendiente |
@@ -160,11 +160,14 @@ La completa `/sdd-verificacion`.
 | CA-34 | FR-301, FR-302, FR-303, FR-304, FR-306 | dashboard · Historias US9 | `indicadores.spec.ts` | pendiente |
 | CA-35 | FR-305 | dashboard · Historias US9 | `indicadores.spec.ts` | pendiente |
 | CA-36 | FR-301 | dashboard · Casos borde | `indicadores.spec.ts` | pendiente |
-| CA-37 | — | constitución · P2 | lint y build | pendiente |
-| CA-38 | — | constitución · P3 | tsc y lint | pendiente |
-| CA-39 | — | constitución · P4 | lint | pendiente |
-| CA-40 | — | constitución · P1, P6 | cobertura y lint | pendiente |
+| CA-37 | — | constitución · P2 | lint y build | ✅ F1 (lint sin errores; build sin zone.js; sin NgModule) |
+| CA-38 | — | constitución · P3 | tsc y lint | ✅ F1 (tsc estricto y no-explicit-any) |
+| CA-39 | — | constitución · P4 | lint | ✅ F1 (no-restricted-globals; localStorage solo en core/repositorio) |
+| CA-40 | — | constitución · P1, P6 | cobertura y lint | ✅ F1 (cobertura dominio 97 % ≥ 80 %; sin Date fuera del Reloj) |
 
 ## Pendientes de decisión
 
 ## Ajustes durante la construcción
+
+- 2026-12-11 (F1, sin cambio de spec): los tokens de inyección de repositorio viven junto a la entidad (`LIBROS_REPO` en `catalogo/dominio/libro.ts`, `PRESTAMOS_REPO` en `prestamos/dominio/prestamo.ts`); `core/repositorio` solo tiene la interfaz genérica `RepositorioColeccion<T>` para no invertir la dependencia core → capacidades. El modelo mínimo de `Prestamo` se adelantó a F1 porque el catálogo deriva disponibles de él; F3 lo amplía.
+- 2026-12-11 (verificación de F1): se hallaron dos huecos de la Propuesta —el orden por defecto "título ascendente" (Límites y defaults) y el modo de falla "datos ilegibles" no tenían criterio—. El primero estaba sin construir (discrepancia de Dirección 1): se corrigió con prueba primero bajo CA-01 (`73572ce`); el segundo ya estaba construido y se cubrió con prueba bajo CA-11. El spec no cambió. SC-001 y SC-002 se evaluaron cualitativamente en el navegador, sin medición cronometrada.

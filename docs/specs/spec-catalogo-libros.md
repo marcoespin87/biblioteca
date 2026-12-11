@@ -1,6 +1,6 @@
 # Spec: Catálogo de libros
 
-**Estado:** en desarrollo · **Última revisión:** 2026-12-11
+**Estado:** desplegado · **Última revisión:** 2026-12-11
 
 ## Propósito
 Mantener el catálogo de títulos de la biblioteca y permitir encontrarlos: registrar, consultar, buscar, filtrar, editar y eliminar libros, y saber cuántos ejemplares hay y cuántos están disponibles para préstamo. Lo usa el bibliotecario.

@@ -7,17 +7,17 @@
 > Cada fase de código se cierra como su propio cambio (rama del *Mapa de ramas* del plan).
 
 ## Fase 1 — Preparación (rama F1)
-- [ ] T001 Crear el proyecto Angular 21 standalone, zoneless, con Vitest y rutas, en la raíz del repo `package.json`
-- [ ] T002 Configurar lint: angular-eslint con `prefer-standalone`, `prefer-on-push-component-change-detection`, `no-explicit-any`, `no-restricted-globals` para `localStorage` y prohibición de `Date.now`/`new Date()` fuera del reloj `eslint.config.js` (cubre CA-37, CA-38, CA-39, CA-40)
-- [ ] T003 Configurar cobertura con umbral 80 % en `src/app/**/dominio/` `vitest.config.ts` (cubre CA-40)
-- [ ] T004 Estilos globales con variables CSS y layout con navegación `src/styles.css`
+- [x] T001 Crear el proyecto Angular 21 standalone, zoneless, con Vitest y rutas, en la raíz del repo `package.json`
+- [x] T002 Configurar lint: angular-eslint con `prefer-standalone`, `prefer-on-push-component-change-detection`, `no-explicit-any`, `no-restricted-globals` para `localStorage` y prohibición de `Date.now`/`new Date()` fuera del reloj `eslint.config.js` (cubre CA-37, CA-38, CA-39, CA-40)
+- [x] T003 Configurar cobertura con umbral 80 % en `src/app/**/dominio/` `vitest.config.ts` (cubre CA-40)
+- [x] T004 Estilos globales con variables CSS y layout con navegación `src/styles.css`
 
 ## Fase 2 — Base (bloquea todas las historias)
-- [ ] T005 Servicio `Reloj` (fecha actual a nivel de día) con implementación del sistema y de prueba `src/app/core/reloj.ts`
-- [ ] T006 Interfaces de repositorio asíncronas de libros, socios y préstamos, y sus tokens `src/app/core/repositorio/repositorios.ts`
-- [ ] T007 Implementación de repositorio sobre `localStorage` con claves `biblioteca.v1.*`, latencia simulada y manejo de contenido ilegible `src/app/core/repositorio/local-storage.repositorio.ts`
-- [ ] T008 Repositorio en memoria con fallo inyectable para pruebas `src/app/core/repositorio/memoria.repositorio.ts`
-- [ ] T009 Rutas con lazy loading de `/`, `/libros`, `/socios` y `/prestamos` `src/app/app.routes.ts`
+- [x] T005 Servicio `Reloj` (fecha actual a nivel de día) con implementación del sistema y de prueba `src/app/core/reloj.ts`
+- [x] T006 Interfaces de repositorio asíncronas de libros, socios y préstamos, y sus tokens `src/app/core/repositorio/repositorios.ts`
+- [x] T007 Implementación de repositorio sobre `localStorage` con claves `biblioteca.v1.*`, latencia simulada y manejo de contenido ilegible `src/app/core/repositorio/local-storage.repositorio.ts`
+- [x] T008 Repositorio en memoria con fallo inyectable para pruebas `src/app/core/repositorio/memoria.repositorio.ts`
+- [x] T009 Rutas con lazy loading de `/`, `/libros`, `/socios` y `/prestamos` `src/app/app.routes.ts`
 
 **Checkpoint:** la app compila, navega entre las cuatro rutas vacías y `npm run lint` pasa.
 
@@ -25,17 +25,17 @@
 **Meta:** catálogo completo con registro, búsqueda, filtros, edición y eliminación.
 **Prueba independiente:** con la semilla se registra, busca, edita y elimina un libro desde *Libros*.
 
-- [ ] T010 [P] [US1] Pruebas de semilla, alta, ISBN duplicado, falla de escritura `src/app/catalogo/dominio/libros.service.spec.ts` (cubre CA-01, CA-02, CA-03, CA-11)
-- [ ] T011 [P] [US1] Pruebas de límites de validación `src/app/catalogo/dominio/libro.validacion.spec.ts` (cubre CA-04)
-- [ ] T012 [US1] Modelo `Libro`, validación y normalización de ISBN `src/app/catalogo/dominio/libro.ts` (cubre CA-03, CA-04)
-- [ ] T013 [US1] Servicio de libros con semilla, alta y disponibles derivados `src/app/catalogo/dominio/libros.service.ts` (cubre CA-01, CA-02, CA-11)
-- [ ] T014 [US1] Pantalla *Libros*: lista y formulario tipado `src/app/catalogo/ui/libros.page.ts` (cubre CA-01, CA-02)
-- [ ] T015 [P] [US2] Pruebas de búsqueda sin acentos y filtros combinados `src/app/catalogo/dominio/busqueda.spec.ts` (cubre CA-05, CA-06)
-- [ ] T016 [US2] Funciones de búsqueda y filtros `src/app/catalogo/dominio/busqueda.ts` (cubre CA-05, CA-06)
-- [ ] T017 [US2] Barra de búsqueda, filtros y mensajes de vacío en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-07)
-- [ ] T018 [P] [US3] Pruebas de edición, eliminación y bloqueo con préstamos sin devolver `src/app/catalogo/dominio/libros.editar.spec.ts` (cubre CA-08, CA-09, CA-10)
-- [ ] T019 [US3] Edición y eliminación en el servicio, con conteo de préstamos sin devolver `src/app/catalogo/dominio/libros.service.ts` (cubre CA-08, CA-09, CA-10)
-- [ ] T020 [US3] Acciones de editar y eliminar con confirmación en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-09, CA-10)
+- [x] T010 [P] [US1] Pruebas de semilla, alta, ISBN duplicado, falla de escritura `src/app/catalogo/dominio/libros.service.spec.ts` (cubre CA-01, CA-02, CA-03, CA-11)
+- [x] T011 [P] [US1] Pruebas de límites de validación `src/app/catalogo/dominio/libro.validacion.spec.ts` (cubre CA-04)
+- [x] T012 [US1] Modelo `Libro`, validación y normalización de ISBN `src/app/catalogo/dominio/libro.ts` (cubre CA-03, CA-04)
+- [x] T013 [US1] Servicio de libros con semilla, alta y disponibles derivados `src/app/catalogo/dominio/libros.service.ts` (cubre CA-01, CA-02, CA-11)
+- [x] T014 [US1] Pantalla *Libros*: lista y formulario tipado `src/app/catalogo/ui/libros.page.ts` (cubre CA-01, CA-02)
+- [x] T015 [P] [US2] Pruebas de búsqueda sin acentos y filtros combinados `src/app/catalogo/dominio/busqueda.spec.ts` (cubre CA-05, CA-06)
+- [x] T016 [US2] Funciones de búsqueda y filtros `src/app/catalogo/dominio/busqueda.ts` (cubre CA-05, CA-06)
+- [x] T017 [US2] Barra de búsqueda, filtros y mensajes de vacío en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-07)
+- [x] T018 [P] [US3] Pruebas de edición, eliminación y bloqueo con préstamos sin devolver `src/app/catalogo/dominio/libros.editar.spec.ts` (cubre CA-08, CA-09, CA-10)
+- [x] T019 [US3] Edición y eliminación en el servicio, con conteo de préstamos sin devolver `src/app/catalogo/dominio/libros.service.ts` (cubre CA-08, CA-09, CA-10)
+- [x] T020 [US3] Acciones de editar y eliminar con confirmación en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-09, CA-10)
 
 **Checkpoint:** el catálogo funciona solo, con la colección de préstamos vacía; tests y lint verdes.
 
