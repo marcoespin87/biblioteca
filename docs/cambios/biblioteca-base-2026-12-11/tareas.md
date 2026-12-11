@@ -25,10 +25,10 @@
 **Meta:** catálogo completo con registro, búsqueda, filtros, edición y eliminación.
 **Prueba independiente:** con la semilla se registra, busca, edita y elimina un libro desde *Libros*.
 
-- [ ] T010 [P] [US1] Pruebas de semilla, alta, ISBN duplicado, falla de escritura `src/app/catalogo/dominio/libros.service.spec.ts` (cubre CA-01, CA-02, CA-03, CA-11)
-- [ ] T011 [P] [US1] Pruebas de límites de validación `src/app/catalogo/dominio/libro.validacion.spec.ts` (cubre CA-04)
-- [ ] T012 [US1] Modelo `Libro`, validación y normalización de ISBN `src/app/catalogo/dominio/libro.ts` (cubre CA-03, CA-04)
-- [ ] T013 [US1] Servicio de libros con semilla, alta y disponibles derivados `src/app/catalogo/dominio/libros.service.ts` (cubre CA-01, CA-02, CA-11)
+- [x] T010 [P] [US1] Pruebas de semilla, alta, ISBN duplicado, falla de escritura `src/app/catalogo/dominio/libros.service.spec.ts` (cubre CA-01, CA-02, CA-03, CA-11)
+- [x] T011 [P] [US1] Pruebas de límites de validación `src/app/catalogo/dominio/libro.validacion.spec.ts` (cubre CA-04)
+- [x] T012 [US1] Modelo `Libro`, validación y normalización de ISBN `src/app/catalogo/dominio/libro.ts` (cubre CA-03, CA-04)
+- [x] T013 [US1] Servicio de libros con semilla, alta y disponibles derivados `src/app/catalogo/dominio/libros.service.ts` (cubre CA-01, CA-02, CA-11)
 - [ ] T014 [US1] Pantalla *Libros*: lista y formulario tipado `src/app/catalogo/ui/libros.page.ts` (cubre CA-01, CA-02)
 - [ ] T015 [P] [US2] Pruebas de búsqueda sin acentos y filtros combinados `src/app/catalogo/dominio/busqueda.spec.ts` (cubre CA-05, CA-06)
 - [ ] T016 [US2] Funciones de búsqueda y filtros `src/app/catalogo/dominio/busqueda.ts` (cubre CA-05, CA-06)
