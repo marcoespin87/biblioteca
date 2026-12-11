@@ -1,0 +1,35 @@
+:root {
+  --color-fondo: #f6f7f9;
+  --color-superficie: #fff;
+  --color-texto: #1d2733;
+  --color-suave: #5d6b7a;
+  --color-borde: #d5dbe3;
+  --color-primario: #1f5fbf;
+  --color-peligro: #b3261e;
+  --color-ok: #1e7a3c;
+  --espacio: 0.75rem;
+  --radio: 6px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-fondo); color: var(--color-texto); }
+.cabecera { display: flex; align-items: center; gap: 2rem; padding: var(--espacio) 1.5rem; background: var(--color-superficie); border-bottom: 1px solid var(--color-borde); }
+.cabecera h1 { margin: 0; font-size: 1.25rem; }
+.cabecera nav { display: flex; gap: 1rem; }
+.cabecera a { color: var(--color-suave); text-decoration: none; padding: 0.25rem 0.5rem; border-radius: var(--radio); }
+.cabecera a.activo { color: var(--color-primario); font-weight: 600; background: #e8f0fc; }
+.contenido { padding: 1.5rem; max-width: 1100px; margin: 0 auto; }
+.tarjeta { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 1rem; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--color-borde); }
+th { color: var(--color-suave); font-weight: 600; font-size: 0.85rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+input, select { padding: 0.45rem; border: 1px solid var(--color-borde); border-radius: var(--radio); font: inherit; }
+button { padding: 0.45rem 0.9rem; border: 1px solid var(--color-borde); border-radius: var(--radio); background: var(--color-superficie); font: inherit; cursor: pointer; }
+button.primario { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+button.peligro { color: var(--color-peligro); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--espacio); align-items: end; }
+.error { color: var(--color-peligro); font-size: 0.85rem; }
+.aviso { padding: 0.6rem 0.8rem; border-radius: var(--radio); margin-bottom: 1rem; background: #fdecea; color: var(--color-peligro); }
+.vacio { color: var(--color-suave); text-align: center; padding: 1.5rem; }
+.sin-stock { color: var(--color-peligro); font-weight: 600; }

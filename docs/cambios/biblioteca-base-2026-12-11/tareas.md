@@ -7,17 +7,17 @@
 > Cada fase de código se cierra como su propio cambio (rama del *Mapa de ramas* del plan).
 
 ## Fase 1 — Preparación (rama F1)
-- [ ] T001 Crear el proyecto Angular 21 standalone, zoneless, con Vitest y rutas, en la raíz del repo `package.json`
-- [ ] T002 Configurar lint: angular-eslint con `prefer-standalone`, `prefer-on-push-component-change-detection`, `no-explicit-any`, `no-restricted-globals` para `localStorage` y prohibición de `Date.now`/`new Date()` fuera del reloj `eslint.config.js` (cubre CA-37, CA-38, CA-39, CA-40)
-- [ ] T003 Configurar cobertura con umbral 80 % en `src/app/**/dominio/` `vitest.config.ts` (cubre CA-40)
-- [ ] T004 Estilos globales con variables CSS y layout con navegación `src/styles.css`
+- [x] T001 Crear el proyecto Angular 21 standalone, zoneless, con Vitest y rutas, en la raíz del repo `package.json`
+- [x] T002 Configurar lint: angular-eslint con `prefer-standalone`, `prefer-on-push-component-change-detection`, `no-explicit-any`, `no-restricted-globals` para `localStorage` y prohibición de `Date.now`/`new Date()` fuera del reloj `eslint.config.js` (cubre CA-37, CA-38, CA-39, CA-40)
+- [x] T003 Configurar cobertura con umbral 80 % en `src/app/**/dominio/` `vitest.config.ts` (cubre CA-40)
+- [x] T004 Estilos globales con variables CSS y layout con navegación `src/styles.css`
 
 ## Fase 2 — Base (bloquea todas las historias)
-- [ ] T005 Servicio `Reloj` (fecha actual a nivel de día) con implementación del sistema y de prueba `src/app/core/reloj.ts`
-- [ ] T006 Interfaces de repositorio asíncronas de libros, socios y préstamos, y sus tokens `src/app/core/repositorio/repositorios.ts`
-- [ ] T007 Implementación de repositorio sobre `localStorage` con claves `biblioteca.v1.*`, latencia simulada y manejo de contenido ilegible `src/app/core/repositorio/local-storage.repositorio.ts`
-- [ ] T008 Repositorio en memoria con fallo inyectable para pruebas `src/app/core/repositorio/memoria.repositorio.ts`
-- [ ] T009 Rutas con lazy loading de `/`, `/libros`, `/socios` y `/prestamos` `src/app/app.routes.ts`
+- [x] T005 Servicio `Reloj` (fecha actual a nivel de día) con implementación del sistema y de prueba `src/app/core/reloj.ts`
+- [x] T006 Interfaces de repositorio asíncronas de libros, socios y préstamos, y sus tokens `src/app/core/repositorio/repositorios.ts`
+- [x] T007 Implementación de repositorio sobre `localStorage` con claves `biblioteca.v1.*`, latencia simulada y manejo de contenido ilegible `src/app/core/repositorio/local-storage.repositorio.ts`
+- [x] T008 Repositorio en memoria con fallo inyectable para pruebas `src/app/core/repositorio/memoria.repositorio.ts`
+- [x] T009 Rutas con lazy loading de `/`, `/libros`, `/socios` y `/prestamos` `src/app/app.routes.ts`
 
 **Checkpoint:** la app compila, navega entre las cuatro rutas vacías y `npm run lint` pasa.
 
