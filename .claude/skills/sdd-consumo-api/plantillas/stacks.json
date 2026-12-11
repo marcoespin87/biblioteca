@@ -1,0 +1,93 @@
+{
+  "$comment": "Archivos base de un consumo por stack. {name}=kebab-case, {Pascal}=PascalCase, {snake}=snake_case. Las 8 responsabilidades son fijas; cambian nombres, extensión y, en Java/.NET, la configuración de dependencias. El último archivo de cada stack es la prueba (sin red) del DTO y el mapper.",
+  "javascript": {
+    "label": "JavaScript (ES modules + fetch)",
+    "files": [
+      { "role": "model", "path": "domain/{name}.model.js" },
+      { "role": "repository", "path": "domain/{name}.repository.js" },
+      { "role": "use-case", "path": "application/{name}.use-case.js" },
+      { "role": "dto", "path": "infrastructure/{name}.dto.js" },
+      { "role": "mapper", "path": "infrastructure/{name}.mapper.js" },
+      { "role": "api", "path": "infrastructure/{name}.api.js" },
+      { "role": "repository-impl", "path": "infrastructure/{name}.repository.impl.js" },
+      { "role": "entry", "path": "index.js" },
+      { "role": "test", "path": "tests/{name}.test.js" }
+    ],
+    "testCommand": "node --test output/{name}/tests/{name}.test.js"
+  },
+  "typescript": {
+    "label": "TypeScript (fetch; React, Vue, Node)",
+    "files": [
+      { "role": "model", "path": "domain/{name}.model.ts" },
+      { "role": "repository", "path": "domain/{name}.repository.ts" },
+      { "role": "use-case", "path": "application/{name}.use-case.ts" },
+      { "role": "dto", "path": "infrastructure/{name}.dto.ts" },
+      { "role": "mapper", "path": "infrastructure/{name}.mapper.ts" },
+      { "role": "api", "path": "infrastructure/{name}.api.ts" },
+      { "role": "repository-impl", "path": "infrastructure/{name}.repository.impl.ts" },
+      { "role": "entry", "path": "index.ts" },
+      { "role": "test", "path": "tests/{name}.test.ts" }
+    ],
+    "testCommand": null
+  },
+  "angular": {
+    "label": "Angular (TypeScript + HttpClient)",
+    "files": [
+      { "role": "model", "path": "domain/{name}.model.ts" },
+      { "role": "repository", "path": "domain/{name}.repository.ts" },
+      { "role": "use-case", "path": "application/{name}.use-case.ts" },
+      { "role": "dto", "path": "infrastructure/{name}.dto.ts" },
+      { "role": "mapper", "path": "infrastructure/{name}.mapper.ts" },
+      { "role": "api", "path": "infrastructure/{name}.api.ts" },
+      { "role": "repository-impl", "path": "infrastructure/{name}.repository.impl.ts" },
+      { "role": "entry", "path": "{name}.providers.ts" },
+      { "role": "test", "path": "tests/{name}.mapper.spec.ts" }
+    ],
+    "testCommand": null
+  },
+  "java-spring": {
+    "label": "Java 21 / Spring Boot (RestClient)",
+    "files": [
+      { "role": "model", "path": "domain/{Pascal}.java" },
+      { "role": "repository", "path": "domain/{Pascal}Repository.java" },
+      { "role": "use-case", "path": "application/{Pascal}UseCase.java" },
+      { "role": "dto", "path": "infrastructure/{Pascal}Dto.java" },
+      { "role": "mapper", "path": "infrastructure/{Pascal}Mapper.java" },
+      { "role": "api", "path": "infrastructure/{Pascal}ApiClient.java" },
+      { "role": "repository-impl", "path": "infrastructure/{Pascal}RepositoryImpl.java" },
+      { "role": "entry", "path": "config/{Pascal}Config.java" },
+      { "role": "test", "path": "test/{Pascal}MapperTest.java" }
+    ],
+    "testCommand": null
+  },
+  "dotnet": {
+    "label": ".NET 8 / C# (HttpClient)",
+    "files": [
+      { "role": "model", "path": "Domain/{Pascal}.cs" },
+      { "role": "repository", "path": "Domain/I{Pascal}Repository.cs" },
+      { "role": "use-case", "path": "Application/{Pascal}UseCase.cs" },
+      { "role": "dto", "path": "Infrastructure/{Pascal}Dto.cs" },
+      { "role": "mapper", "path": "Infrastructure/{Pascal}Mapper.cs" },
+      { "role": "api", "path": "Infrastructure/{Pascal}ApiClient.cs" },
+      { "role": "repository-impl", "path": "Infrastructure/{Pascal}Repository.cs" },
+      { "role": "entry", "path": "{Pascal}ServiceCollectionExtensions.cs" },
+      { "role": "test", "path": "Tests/{Pascal}MapperTests.cs" }
+    ],
+    "testCommand": null
+  },
+  "python": {
+    "label": "Python 3.11+ (urllib, sin dependencias)",
+    "files": [
+      { "role": "model", "path": "domain/{snake}_model.py" },
+      { "role": "repository", "path": "domain/{snake}_repository.py" },
+      { "role": "use-case", "path": "application/{snake}_use_case.py" },
+      { "role": "dto", "path": "infrastructure/{snake}_dto.py" },
+      { "role": "mapper", "path": "infrastructure/{snake}_mapper.py" },
+      { "role": "api", "path": "infrastructure/{snake}_api.py" },
+      { "role": "repository-impl", "path": "infrastructure/{snake}_repository_impl.py" },
+      { "role": "entry", "path": "__init__.py" },
+      { "role": "test", "path": "tests/test_{snake}.py" }
+    ],
+    "testCommand": null
+  }
+}
