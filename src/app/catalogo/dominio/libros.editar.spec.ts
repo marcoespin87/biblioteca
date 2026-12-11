@@ -25,12 +25,12 @@ describe('LibrosService · edición y eliminación', () => {
   it('CA-08 editar con el ISBN de otro libro se rechaza; con el propio ISBN se acepta', async () => {
     const { servicio } = crearEntorno({ libros: [libro('1'), libro('2')] });
     await servicio.cargar();
-    const otro = servicio.libros()[1]!.isbn;
+    const otro = servicio.libros().find((l) => l.id === '2')!.isbn;
     const choque = await servicio.editar('1', datosLibro({ isbn: otro }));
     expect(choque.ok).toBe(false);
-    const propio = await servicio.editar('1', datosLibro({ isbn: servicio.libros()[0]!.isbn, titulo: 'Nuevo título' }));
+    const propio = await servicio.editar('1', datosLibro({ isbn: servicio.libros().find((l) => l.id === '1')!.isbn, titulo: 'Nuevo título' }));
     expect(propio.ok).toBe(true);
-    expect(servicio.libros()[0]?.titulo).toBe('Nuevo título');
+    expect(servicio.libros().find((l) => l.id === '1')?.titulo).toBe('Nuevo título');
   });
 
   it('CA-09 elimina un libro sin préstamos sin devolver (aunque tenga devueltos)', async () => {
