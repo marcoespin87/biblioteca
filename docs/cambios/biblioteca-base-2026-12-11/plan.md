@@ -60,8 +60,8 @@ Ninguna.
 
 | Fase | Rama | Depende de | Spec(s) | Historias / fases de tareas | Estado |
 |---|---|---|---|---|---|
-| F0 | `init/biblioteca-angular-base` | tronco | los cuatro specs | specs, constitución y plan | en curso |
-| F1 | `feat/catalogo-libros` | F0 | `spec-catalogo-libros.md` | Fases 1, 2 y 3 (US1, US2, US3) | pendiente |
+| F0 | `init/biblioteca-angular-base` | tronco | los cuatro specs | specs, constitución y plan | mergeada |
+| F1 | `feat/catalogo-libros-base-angular` | F0 | `spec-catalogo-libros.md` | Fases 1, 2 y 3 (US1, US2, US3) | en curso |
 | F2 | `feat/socios` | F1 | `spec-socios.md` | Fase 4 (US4, US5) | pendiente |
 | F3 | `feat/prestamos` | F2 | `spec-prestamos.md` | Fase 5 (US6, US7, US8) | pendiente |
 | F4 | `feat/dashboard` | F3 | `spec-dashboard.md` | Fases 6 y 7 (US9, pulido) | pendiente |
