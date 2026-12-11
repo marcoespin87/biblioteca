@@ -61,3 +61,14 @@ describe('LibrosService · registro y consulta', () => {
     expect(await libros.leer()).toHaveLength(1);
   });
 });
+
+describe('LibrosService · orden por defecto', () => {
+  it('CA-01 la lista se ordena por título ascendente (sin distinguir acentos ni mayúsculas)', async () => {
+    const { servicio } = crearEntorno({
+      libros: [libro('1', { titulo: 'Zorro', isbn: '9780000000011' }), libro('2', { titulo: 'árbol', isbn: '9780000000022' })],
+    });
+    await servicio.cargar();
+    await servicio.registrar(datosLibro({ titulo: 'Mar', isbn: '9780306406157' }));
+    expect(servicio.libros().map((l) => l.titulo)).toEqual(['árbol', 'Mar', 'Zorro']);
+  });
+});
