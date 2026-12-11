@@ -39,7 +39,6 @@ Cuando el spec tiene historias de usuario y requisitos numerados (`plantilla-spe
 - **Principios de la constitución** que el plan declaró `cumple` por una comprobación concreta: un criterio que la ejecuta (p. ej. "sin dependencias nuevas" → revisión del diff de manifiestos).
 - **Paridad** (Caso 3 sin cambio de comportamiento, Caso 4): mismas entradas, mismas salidas.
 - **Reproducibilidad** (si el sistema es determinista, como este): misma entrada y semilla, mismos bytes, con 1 y con N procesos.
-- **Derivados de un paquete de diseño** (`diseno-a-spec.md` §4): uno por operación del contrato y cada error documentado, uno por fila de la matriz de roles (permitida y denegada), uno por estado de pantalla, uno por mitigación de seguridad y uno por regla del DDL que sea invariante. Cada criterio anota de qué archivo del paquete salió.
 
 ## 2. Pruebas primero (rojo → verde)
 

@@ -8,7 +8,7 @@ argument-hint: <nombre-del-consumo en kebab-case>
 
 Agente especializado y de responsabilidad delimitada: construye **el código que consume un endpoint HTTP**, nada más.
 Es independiente del ciclo SDD (no crea ramas, specs ni commits); lo que produce se entrega después a Desarrollo
-(`docs/contexto/consumos/<nombre>/`) para que `/sdd-aplicacion` lo reutilice en vez de escribir ese consumo desde cero.
+(`docs/consumos/<nombre>/`) para que `/sdd-aplicacion` lo reutilice en vez de escribir ese consumo desde cero.
 
 Origen: PoC «API Consumer» (agentes livianos, GitHub Copilot), adaptada a la metodología de skills de la plataforma y
 corregida para uso real: parámetros en tiempo de ejecución, configuración inyectada, sin secretos guardados,

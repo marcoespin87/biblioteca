@@ -23,16 +23,14 @@ Buscar, en la raíz del proyecto donde se invocó el skill (no en la carpeta de 
 3. La **constitución del proyecto** (dos bloques: Principios y Arquitectura): `docs/constitution.md`, o el archivo de contexto con contenido de arquitectura (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`); si solo existe el nombre anterior `docs/arquitectura.md`, avisarlo (la migración la hace `/sdd-arquitectura`). Leer sus **Principios** (cada uno con su regla y porqué) y su versión. Buscarla en la raíz **y en subcarpetas** de subproyectos. Distinguir un documento con contenido de arquitectura de un archivo que generó una herramienta sin ese contenido (ver `convenciones.md`).
 4. Código fuente relevante a lo que el usuario está pidiendo (aunque no tenga spec).
 5. **El estado de git** (v2): correr `bash ../_shared/scripts/sdd-estado.sh` (o seguir `/sdd-estado`). Dice el tronco, la rama actual, las ramas de cambio abiertas y la fase de cada una. Si ya hay una rama abierta sobre la **misma capacidad**, decirlo antes de seguir: puede ser el mismo cambio retomado o un conflicto con trabajo en curso. Si el árbol de trabajo tiene cambios sin commitear que no son de esta tarea, avisarlo.
-6. **Contexto de las fases previas** (`docs/contexto/`, si existe: lo copió el visualizador desde Planificación y Diseño; **no hay `.zip` ni se le pide a la persona**): antes de leer nada más de él, correr `bash ../_shared/scripts/sdd-contexto.sh` (solo lee) y leer su resumen: huella, caso sugerido, repo legacy, lo que la persona decidió en el Gate 0 (brechas aceptadas, rechazadas o pendientes) y las señales de paquete genérico. Si lo rechaza (contexto ausente o con brechas bloqueantes), decirlo y parar: se completa en la fase de origen. Leer `docs/contexto/00-manifiesto-contexto.md` y, de ahí, solo lo que pide el pedido (`../_shared/diseno-a-spec.md` §1 y §8). Anotar el trailer `--insumo` que imprime el script para `/sdd-propuesta`. **Sin `docs/contexto/`** (repo anterior al visualizador o trabajo sin fases previas), este paso no aplica: el pedido lo describe la persona.
-7. **El paquete de la historia** (`docs/contexto/diseno/blueprints/<ID>/`, con su Gherkin en `docs/contexto/planificacion/requisitos_historias.json`). Es **insumo**, no spec (ver `../_shared/diseno-a-spec.md`). Si hay varias historias, ordenarlas con `implementation_order` de `diseno/phase3_handoff_manifest.json` y las dependencias de `mvp_sprint1_stories`, y preguntar cuál va primero; cargar solo esa (`sdd-contexto.sh --historia <ID>`). El `<ID>` es el que trae el contexto (no tiene por qué ser `HU-NNN`). El plan de construcción (WBS), si existe, es **solo referencia**: anotarlo para que `/sdd-propuesta` lo presente en su gate; no fija el alcance. En migración, el código origen está en `legado/` (solo lectura).
 
 **Qué specs abrir cuando hay relaciones padre-hijo** (extensión de las skills): si el cambio es sobre un spec hijo, leerlo completo y abrir el padre **solo si** el cambio toca lo que el hijo declara en `Referencias` que usa de él. Si el cambio es sobre el padre, abrir solo los hijos cuya relación toca el cambio. No cargar la familia entera "por las dudas".
 
-Si `$ARGUMENTS` no deja claro qué se quiere cambiar, preguntar antes de seguir — no asumir.
+**Entrada agnóstica:** el insumo de esta skill es el pedido en lenguaje natural (`$ARGUMENTS` o el chat) más lo que el propio repo dice (constitución, specs, código, git). No se busca ni se exige material de fases previas (planificación, diseño, paquetes por historia): si la persona adjunta un documento, se lee como referencia del pedido. Si `$ARGUMENTS` no deja claro qué se quiere cambiar, preguntar antes de seguir — no asumir.
 
 ## Paso 2 — Identificar la capacidad afectada y sus specs relacionadas
 
-Una capacidad es la porción del sistema que el spec describiría (ver el criterio de tamaño en `convenciones.md`). A partir del pedido del usuario, nombrar la capacidad en kebab-case (ej. `carrito-compras`, `autenticacion`). Si no es obvio a cuál capacidad existente pertenece, o si es nueva, decirlo explícitamente. **Si el pedido viene de una historia de usuario (HU-0NN)**, decir a qué capacidad pertenece (una capacidad puede reunir varias HU como subcapacidades) o si abarca dos y debe partirse en dos cambios (`diseno-a-spec.md` §2).
+Una capacidad es la porción del sistema que el spec describiría (ver el criterio de tamaño en `convenciones.md`). A partir del pedido del usuario, nombrar la capacidad en kebab-case (ej. `carrito-compras`, `autenticacion`). Si no es obvio a cuál capacidad existente pertenece, o si es nueva, decirlo explícitamente.
 
 **Listar las specs relacionadas**, a partir del índice y de las *Referencias* ("Depende de / Usada por") de la spec afectada. Una línea por cada una:
 
@@ -91,7 +89,6 @@ Cada `references/casoN-*.md` dice exactamente qué leer, qué preguntar y qué r
 - Los **principios de la constitución que pueden condicionar el cambio** (id y nombre, con una línea de por qué): `/sdd-propuesta` los responde en el *Chequeo de constitución* del plan. Si el pedido choca con alguno, decirlo ya.
 - Las **preguntas que ya se ven** (alcance, límites, modos de falla, casos borde, roles, datos): candidatas a `[NEEDS CLARIFICATION]` para la ronda de aclaración de `/sdd-propuesta` (Paso 4). Anotarlas, no resolverlas acá.
 - Las **specs relacionadas** (Paso 2) y las **dependencias o riesgos por evaluar**.
-- **Si hay contexto de las fases previas:** la **tabla de cobertura** *requisito de la historia → dónde aparece en el paquete* (`diseno-a-spec.md` §5), con las señales de paquete genérico o incompleto y las **brechas del Gate 0** (qué se infiere y marcado `[Inferido]`, qué se rechazó y hay que preguntar). Un paquete que no la pasa se devuelve a Diseño; **no se completa inventando** y bloquea el gate de `/sdd-propuesta`. Las señales de `sdd-contexto.sh` (DDL idéntico entre historias, tablas repetidas, nombres mal pluralizados) son el punto de partida de esa tabla: confirmarlas leyendo los archivos, no copiarlas.
 
 Este resumen es el input que `/sdd-propuesta` va a necesitar a continuación — dejarlo explícito en la respuesta, no implícito.
 
@@ -124,9 +121,7 @@ Si `/sdd-propuesta`, `/sdd-aplicacion` o `/sdd-verificacion` se invocan sin que 
 - `../_shared/plantilla-spec.md` — formato fijo del spec (necesario para leer specs existentes con criterio, y obligatorio en la rama Caso 5).
 - `../_shared/verificacion-division.md` — extensión de las skills (Paso 5).
 - `../_shared/ciclo-de-vida.md` — mapa completo de skills (v2); `../_shared/ramas-y-commits.md` — rama propuesta y estado en git.
-- `../_shared/diseno-a-spec.md` — paquete de diseño por HU, HU ↔ capacidad, cobertura del paquete.
 - `../_shared/scripts/sdd-estado.sh` — estado del ciclo leído de git.
-- `../_shared/scripts/sdd-contexto.sh` — valida e inventaría `docs/contexto/` sin escribir (`diseno-a-spec.md` §8).
 - `references/caso1-desde-cero.md`
 - `references/caso2-funcionalidad-nueva.md`
 - `references/caso3-modificacion-existente.md`

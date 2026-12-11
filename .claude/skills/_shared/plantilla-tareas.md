@@ -60,5 +60,4 @@ Solo existe si el cambio tiene plan (regla de proporción, `convenciones.md`).
 - **`[US N]` existe en el spec.** Las fases de historia se ordenan por prioridad (P1 primero).
 - **Pruebas primero:** las tareas de prueba de una historia van antes de su implementación (`criterios-y-pruebas.md` §2). Config, plantillas y documentación quedan exentas.
 - **Las tareas no incluyen escribir el spec**: ya se hizo en `/sdd-propuesta`.
-- **Con paquete de diseño:** las tareas del WBS (`TASK-BD/BE/FE/QA-NN`) son la base; se renumeran `T0NN`, se les agrega el `[US N]` y los `CA-NN`, y sus `bloqueada_por` ordenan las fases y alimentan el *Mapa de ramas* del plan.
 - **Convergencia:** la sección la escribe solo `/sdd-verificacion`. No se borran tareas hechas.

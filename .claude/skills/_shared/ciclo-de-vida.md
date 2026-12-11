@@ -23,6 +23,15 @@ La v1 cubre cuatro fases (explorar → proponer → aplicar → verificar). La v
  /sdd-arquitectura ─ cambio transversal: ADR + docs/constitution.md (rama `arq/`)
 ```
 
+## Entrada del ciclo (agnóstica de otras fases)
+
+Las skills **no dependen de ningún artefacto de fases previas** (planificación, diseño, paquetes por historia, actas, planes de construcción externos). Solo se alimentan de dos cosas:
+
+1. **El pedido en lenguaje natural:** lo que se quiere hacer en el sistema, tal como lo dice la persona (`$ARGUMENTS` o el chat). Lo que falte o sea ambiguo se **pregunta** en `/sdd-propuesta` (Paso 4); nunca se busca en carpetas de otras fases ni se infiere de ellas.
+2. **La especificación del tronco del repositorio:** `docs/constitution.md` (o el archivo de arquitectura que haga sus veces), `docs/specs/` con su índice, y el código y el estado de git del repo. Si el pedido trae material adjunto (un mockup, un contrato, un SQL), la persona lo cita y entra como **referencia** del spec; no es un insumo obligatorio ni cambia el flujo.
+
+Si el repo no tiene specs ni constitución, no es un bloqueo: es el Caso 1 (desde cero) o el Caso 5 (código sin spec).
+
 ## Qué skill usar
 
 | Situación | Skill |
@@ -55,18 +64,6 @@ Una aprobación **no se extiende** a la acción siguiente: aprobar el spec no au
 | `/sdd-verificacion` | Matriz `FR → CA → prueba`, dos direcciones, DoD, seguridad, **Convergencia** (tareas anexadas a `tareas.md` si falta algo → vuelve a `/sdd-aplicacion`) | Commit de merge |
 
 Sin plan (regla de proporción) no hay carpeta: el spec con sus historias y los `CA-NN` en el cuerpo del commit de propuesta son toda la propuesta, y el checklist se recorre en el chat del Gate 1.
-
-## Fase de Diseño con paquete de diseño por historia
-
-Cuando Diseño entrega un paquete por HU (`docs/contexto/diseno/blueprints/<ID>/`, copiado por el visualizador), el recorrido dentro de la fase es:
-
-1. El **paquete** (arquitectura, modelo de datos, contrato, UI, seguridad, plan técnico) es el **insumo**.
-2. `/sdd-exploracion` lo lee, clasifica el Caso, ubica la HU en su capacidad y verifica la **cobertura** del paquete.
-3. `/sdd-propuesta` lo convierte en **spec** (+ índice con *Historias*), **`CA-NN`** derivados y **plan** (las tareas del WBS pasan a `tareas.md`, con sus criterios).
-4. **Gate 1**, con tantos aprobadores como roles declare `docs/constitution.md` (acta DoR).
-5. Lo que pasa a Desarrollo es el spec aprobado, los criterios y el plan; el paquete queda referenciado como forma exacta.
-
-Detalle: `diseno-a-spec.md`.
 
 ## Dónde vive el estado del ciclo
 

@@ -58,11 +58,10 @@ Copiar esta estructura literal. No renombrar ni reordenar las secciones de prime
 <Clasificación de datos, reglas de seguridad que aplican a todas las capacidades.>
 
 ### Convenciones de UI y estructura del repositorio
-<Tokens de UI, estructura de carpetas recomendada. Solo si hay paquetes de diseño.>
-<Si existe `docs/contexto/diseno/06_FIGMA_ASIS_ATOMIC_SPEC.md`, escribir aquí: «Especificación visual obligatoria: `docs/contexto/diseno/06_FIGMA_ASIS_ATOMIC_SPEC.md`. Toda pantalla respeta sus colores, tipografía, medidas, componentes y estados.» Se referencia, no se copia.>
+<Tokens de UI, estructura de carpetas recomendada. Solo si el proyecto tiene UI.>
 
 ### Diagramas C4
-<Contexto y contenedores, una sola vez por proyecto, no por HU.>
+<Contexto y contenedores, una sola vez por proyecto.>
 
 ### ADR
 <Enlace a `docs/adr/`.>

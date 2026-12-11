@@ -74,8 +74,7 @@ sdd-git.sh — escritura en git para las skills SDD (solo local; simula salvo --
   crear-rama <tipo> <capacidad> <slug> [--base R] [--worktree DIR] [--ejecutar]
   cambiar <rama> [--ejecutar]                   git switch con árbol limpio
   commit --tipo T --capacidad C --asunto "..." --fase F --caso N --archivos a b c
-         [--cuerpo-archivo F] [--spec S] [--plan P] [--ca "CA-01,CA-02"] [--hu "HU-001,HU-002"]
-         [--insumo "contexto:<suma que imprime sdd-contexto.sh>"]
+         [--cuerpo-archivo F] [--spec S] [--plan P] [--ca "CA-01,CA-02"]
          [--ajuste --aprobado "..."] [--ejecutar]      (sin líneas de atribución: --atribucion se ignora)
   actualizar-rama [--ejecutar]                  Mergea el tronco en la rama actual (sin rebase)
   merge <rama> [--destino R] --capacidad C --caso N --asunto "..." --cuerpo-archivo F --aprobado "..." [--ejecutar]
@@ -120,8 +119,7 @@ crear-rama)
   base="${A[base]:-$tronco}"
   existe "$base"   || die "la rama base '$base' no existe"
   existe "$nombre" && die "la rama '$nombre' ya existe"
-  # Excepción: docs/design/ sin commitear (paquete de diseño puesto a mano) viaja a la rama y entra en el commit de propuesta.
-  [ -z "$(git status --porcelain | grep -v '^?? docs/design/')" ] || die "el árbol de trabajo tiene cambios sin commitear; llevarlos a su rama o resolverlos antes"
+  [ -z "$(git status --porcelain)" ] || die "el árbol de trabajo tiene cambios sin commitear; llevarlos a su rama o resolverlos antes"
   info "RAMA: $nombre  (base: $base)"
   simular && exit 0
   if [ -n "${A[worktree]:-}" ]; then
@@ -241,20 +239,6 @@ commit)
     fi
   fi
 
-  # Historias de usuario (paquete de diseño): formato y acta DoR firmada antes del commit de propuesta
-  if [ -n "${A[hu]:-}" ]; then
-    echo "${A[hu]}" | grep -Eq '^HU-[0-9A-Za-z-]+( *, *HU-[0-9A-Za-z-]+)*$' || die "--hu debe ser una o varias historias: \"HU-001\" o \"HU-001,HU-002\" (recibido: ${A[hu]})"
-    if [ "$fase" = "propuesta" ]; then
-      for hu in $(echo "${A[hu]}" | tr ',' ' '); do
-        acta="docs/contexto/diseno/blueprints/$hu/00_ACTA_APROBACION_DOR.md"   # contexto copiado por el visualizador (ADR 0008)
-        [ -f "$acta" ] || acta="docs/design/$hu/00_ACTA_APROBACION_DOR.md"      # paquete puesto a mano
-        if [ -f "$acta" ] && grep -q '\[ \] Aprobado' "$acta"; then
-          die "el acta DoR de $hu ($acta) tiene firmas sin aprobar ([ ] Aprobado): el Gate 1 exige todos los roles antes del commit de propuesta"
-        fi
-      done
-    fi
-  fi
-
   # Mensaje
   msg="$(mktemp)"; trap 'rm -f "$msg"' EXIT
   { echo "$cabecera"; echo
@@ -262,8 +246,6 @@ commit)
     echo "SDD-Caso: $caso"; echo "SDD-Fase: $fase"
     [ -n "${A[spec]:-}" ] && echo "SDD-Spec: ${A[spec]}"
     [ -n "${A[plan]:-}" ] && echo "SDD-Plan: ${A[plan]}"
-    [ -n "${A[hu]:-}" ]   && echo "SDD-HU: ${A[hu]}"
-    [ -n "${A[insumo]:-}" ] && echo "SDD-Insumo: ${A[insumo]}"
     [ -n "${A[ca]:-}" ]   && echo "SDD-CA: ${A[ca]}"
     [ "$AJUSTE" -eq 1 ]   && echo "SDD-Ajuste: aprobado"
   } > "$msg"

@@ -38,7 +38,6 @@ Completar la **matriz de trazabilidad** (`criterios-y-pruebas.md` §3): una fila
 - **Cobertura del spec:** cada ítem de *Contrato*, *Límites y defaults*, *Modos de falla* y *Casos borde* del delta tiene al menos un criterio con resultado; **cada `FR-NNN` nuevo tiene un `CA`**; **cada historia (`US`) cumple su *Prueba independiente*** ejecutada sola; los **criterios de éxito `SC-NNN`** medibles se miden y se anota el valor (los no automatizables se evalúan con el usuario). Un ítem sin criterio es un hueco de la Propuesta: reportarlo.
 - Contrastar el código contra las secciones que acotan al agente: el *Contrato*, los topes de *Límites y defaults*, lo que dice *Modos de falla* y lo que excluye *Fuera de alcance*.
 - **No-regresión:** confirmar que lo que el spec ya describía antes de este cambio se sigue comportando igual (en Caso 2 y 3, probar puntualmente las capacidades relacionadas).
-- **Paquete de diseño referenciado** (`../_shared/diseno-a-spec.md` §7): comprobar, con los `CA-NN` derivados, que el contrato implementado cumple el OpenAPI, que el esquema migrado coincide con el DDL, que se cubren los estados de pantalla y que cada fila de la matriz de roles (permitida y denegada) se comporta como dice.
 
 ## Paso 4 — Dirección 2: el spec describe exactamente lo construido
 

@@ -27,6 +27,10 @@ Conserva las 5 fases y todo lo que ya funcionaba (spec antes que código, gates 
 - Los planes en un solo archivo (`docs/plan-<tema>-<fecha>.md`) se siguen validando con las reglas anteriores y se avisa que son formato anterior. Los planes nuevos usan la carpeta.
 - Las sub-secciones nuevas del spec son opcionales y **no cuentan** como subcapacidades para el disparador de división.
 
+## Entrada agnóstica
+
+Las skills no dependen de artefactos de otras fases (`docs/contexto/`, paquetes de diseño por historia, actas, planes de construcción). El insumo es **el pedido en lenguaje natural** más **la especificación del tronco del repo** (`docs/constitution.md`, `docs/specs/`, código y git). Lo que falta se pregunta en `/sdd-propuesta` (Paso 4). Ver `_shared/ciclo-de-vida.md`.
+
 ## Tres decisiones de diseño (se mantienen)
 
 
@@ -80,13 +84,11 @@ skills-v2/
     ├── plantilla-reporte.md    reporte de verificación = cuerpo del commit de merge
     ├── claude-md-plantilla.md  CLAUDE.md sugerido para reforzar la invocación automática
     ├── hooks-ejemplo.md        guardarraíles (sugeridos, no instalados)
-    ├── diseno-a-spec.md        paquete de diseño por HU → spec, CA-NN y plan; Gate 1 con varios roles
     └── scripts/
         ├── sdd-git.sh          ÚNICA puerta de escritura en git (solo local)
         ├── sdd-estado.sh       estado del ciclo leído de git
         ├── sdd-lint.sh         formato de constitución, specs, índice y carpetas de cambio (y `analizar`)
         ├── sdd-analizar.sh     NUEVA  consistencia spec ↔ plan ↔ tareas antes de codificar (solo lectura)
-        ├── sdd-contexto.sh     valida e inventaría docs/contexto/ (contexto de Planificación y Diseño, solo lectura)
         └── sdd-comun.sh        resolución de la constitución y del tronco (compartida)
 ```
 
@@ -95,15 +97,6 @@ skills-v2/
 Subcomandos: `tronco`, `crear-rama`, `cambiar`, `commit`, `actualizar-rama`, `merge`, `borrar-rama`, `tag`, `worktree`, `ayuda`. **No existen** subcomandos de remoto (`push`, `pull`, `fetch`, `remote`, `gh` devuelven RECHAZADO).
 
 Rechaza, con el motivo (exit 2): nombre o tipo de rama inválido · árbol sucio al crear o cambiar de rama · commit en el tronco (única excepción: `chore` de entrega) · commit de propuesta que toque algo fuera de `docs/` · commit de aplicación sin commit de propuesta previo · `spec` en aplicación sin `--ajuste` y `--aprobado` · specs o planes con `sdd-lint.sh` en rojo · merge sin commit de verificación o con la rama atrasada · borrar una rama no mergeada, el tronco o la rama activa · tag fuera de SemVer, repetido o fuera del tronco. Un conflicto de merge se aborta solo (exit 3). Las aprobaciones humanas que cita el agente quedan en `.git/sdd-aprobaciones.log`.
-
-## Extensión: paquete de diseño por historia de usuario
-
-Cuando la fase de Diseño entrega un paquete por HU (`docs/contexto/diseno/blueprints/<ID>/`: arquitectura C4 + ADR, modelo de datos, OpenAPI, UI de 4 estados, matriz de seguridad, plan WBS, acta DoR), ese paquete es **insumo** de la Propuesta, que lo convierte en spec, criterios `CA-NN` y plan. Qué cambió:
-
-- `_shared/diseno-a-spec.md` (nuevo): tabla de mapeo paquete → spec/arquitectura/plan, derivación de `CA-NN`, cobertura del paquete y Gate 1 con varios aprobadores.
-- Una capacidad puede tener una o varias HU; cada HU es un cambio con su rama. Índice con columna *Historias* y trailer `SDD-HU`.
-- `sdd-git.sh commit --hu` registra el trailer y **rechaza** el commit de propuesta si el acta DoR tiene firmas sin aprobar; `sdd-estado.sh` muestra el `SDD-HU`; `sdd-lint.sh` comprueba que las rutas de `docs/contexto/ y docs/design/` citadas en los specs existan y que cada HU con paquete figure en el índice.
-- `sdd-exploracion` lee el paquete y verifica su cobertura; `sdd-propuesta` aplica el mapeo y deriva los criterios; `sdd-arquitectura` consolida C4/ADR/tokens una sola vez; `sdd-aplicacion` y `sdd-verificacion` tratan el contrato y el DDL referenciados como forma exacta; `sdd-ramas` usa el WBS y una rama por HU.
 
 ## Qué se verificó y qué no
 
@@ -117,7 +110,6 @@ Cuando la fase de Diseño entrega un paquete por HU (`docs/contexto/diseno/bluep
 
 - **El ciclo conducido por Claude de punta a punta** con las skills nuevas (las pruebas ejercitan los scripts y las plantillas, no el comportamiento del agente siguiendo los `SKILL.md`). Hay que observar las primeras sesiones, sobre todo las **rondas de aclaración del Paso 4** y el **recorrido del checklist en el Gate 1**.
 - La invocación automática en una sesión real (depende de cómo tu versión de Claude Code pondere las descripciones), los hooks, la verificación en subagente, y bash menor a 4 (el script usa arreglos asociativos).
-- **Heredado de la versión anterior, no repetido:** la suite anterior de 45 comprobaciones de `sdd-git.sh` y la corrida de `sdd-lint.sh` sobre los specs reales de `datafactory`. Esta versión modifica `sdd-git.sh` (lint y análisis al commitear la propuesta, límites de vía rápida) y `sdd-lint.sh`, y se volvió a probar lo tocado y el ciclo completo, pero **no** se reejecutó esa suite entera (worktrees, `actualizar-rama`, conflictos de merge, hotfix, entrega a la rama de releases, `--hu` con acta DoR). Pasar `sdd-lint.sh` sobre los specs reales de `datafactory` queda pendiente: sus specs no tienen historias ni `FR`, y como esas sub-secciones son opcionales no deberían fallar, pero no se comprobó.
 
 ## Cómo activarla
 
