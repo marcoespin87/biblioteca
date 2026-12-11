@@ -33,8 +33,8 @@
 - [x] T015 [P] [US2] Pruebas de búsqueda sin acentos y filtros combinados `src/app/catalogo/dominio/busqueda.spec.ts` (cubre CA-05, CA-06)
 - [x] T016 [US2] Funciones de búsqueda y filtros `src/app/catalogo/dominio/busqueda.ts` (cubre CA-05, CA-06)
 - [ ] T017 [US2] Barra de búsqueda, filtros y mensajes de vacío en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-07)
-- [ ] T018 [P] [US3] Pruebas de edición, eliminación y bloqueo con préstamos sin devolver `src/app/catalogo/dominio/libros.editar.spec.ts` (cubre CA-08, CA-09, CA-10)
-- [ ] T019 [US3] Edición y eliminación en el servicio, con conteo de préstamos sin devolver `src/app/catalogo/dominio/libros.service.ts` (cubre CA-08, CA-09, CA-10)
+- [x] T018 [P] [US3] Pruebas de edición, eliminación y bloqueo con préstamos sin devolver `src/app/catalogo/dominio/libros.editar.spec.ts` (cubre CA-08, CA-09, CA-10)
+- [x] T019 [US3] Edición y eliminación en el servicio, con conteo de préstamos sin devolver `src/app/catalogo/dominio/libros.service.ts` (cubre CA-08, CA-09, CA-10)
 - [ ] T020 [US3] Acciones de editar y eliminar con confirmación en la pantalla `src/app/catalogo/ui/libros.page.ts` (cubre CA-09, CA-10)
 
 **Checkpoint:** el catálogo funciona solo, con la colección de préstamos vacía; tests y lint verdes.
